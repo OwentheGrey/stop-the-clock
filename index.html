@@ -18,6 +18,15 @@ main{display:grid;place-items:center}
 .paper h2{font:400 27px/1 Limelight,Georgia,serif;margin:0 -22px 26px;padding:15px 10px 12px;background:#8a1820;color:#f7e3ad}
 .paper h2:focus{outline:0}
 .paper p{margin:0;font-size:clamp(23px,6.6vw,29px);line-height:1.38}
+.gold h2{background:#c9983a;color:#1b1512}
+form{width:min(100%,400px);background:#e6d3a5;color:#1b1512;border:3px solid #17110f;outline:3px solid #c9983a;outline-offset:3px;padding:0 20px 24px}
+form h2{font:400 27px/1 Limelight,Georgia,serif;margin:0 -20px 18px;padding:15px 10px 12px;background:#c9983a}
+form svg{width:112px;display:block;margin:0 auto 12px}
+label{display:block;font-size:20px;line-height:1.35}
+input{width:170px;margin:14px auto;display:block;font:36px "Special Elite",Courier,monospace;text-align:center;letter-spacing:8px;padding:10px 0 6px 8px;border:3px solid #17110f;background:#fff;color:#1b1512;border-radius:0}
+form button{font:20px "Special Elite",Courier,monospace;min-height:48px;padding:8px 22px;border:3px solid #17110f;background:#8a1820;color:#f7e3ad;cursor:pointer}
+input:focus-visible,form button:focus-visible{outline:3px solid #14493c;outline-offset:2px}
+#bad{margin:14px 0 0;color:#8a1820;min-height:1.4em}
 footer{color:#e8d6a8;font-size:17px}
 [hidden]{display:none!important}
 @keyframes up{from{transform:translateY(46px) scale(.96);opacity:0}}
@@ -29,6 +38,9 @@ footer{color:#e8d6a8;font-size:17px}
 <svg viewBox="0 0 300 336" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V336H0Z" fill="#e6d3a5"/><path d="M0 336L128 158H172L300 336Z" fill="#d6bd84"/><path d="M0 0L150 190L300 0Z" fill="#f1e2ba" stroke="#8d7a5b" stroke-width="2"/></svg>
 <svg viewBox="0 0 300 336" aria-hidden="true"><path d="M150 124c13-7 21 3 33 5 12 3 24 7 25 20 1 11 8 19 4 30-4 12-3 23-14 29-11 5-17 15-30 14-12-1-22 7-33 0-11-6-24-7-29-19-4-11-13-19-10-31 3-11 1-23 11-30 9-7 16-17 28-17 6 0 10 1 15-1Z" fill="#8a1820"/><path d="M150 124c13-7 21 3 33 5 12 3 24 7 25 20 1 11 8 19 4 30-4 12-3 23-14 29-11 5-17 15-30 14-6-1-12 2-18 2Z" fill="#64101a"/><g fill="none" stroke="#e8c56a" stroke-width="5" stroke-linecap="round"><circle cx="150" cy="178" r="29"/><path d="M150 178V159M150 178L139 169M150 149V139M143 137H157"/></g></svg>
 <span class="t">Tap to break the seal</span></button>
+<form id="lock" autocomplete="off" hidden><h2 id="name"></h2>
+<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2c12-4 19 6 29 9 11 4 15 13 16 24 1 10 5 18 0 28-6 10-8 20-19 25-10 4-18 11-29 8-11-2-20-2-28-11-7-9-16-16-16-28 0-11-3-21 4-30C15 17 22 9 33 7c6-1 11-3 17-5Z" fill="#8a1820"/><path d="M35 46V36a15 15 0 0 1 30 0v10" fill="none" stroke="#e8c56a" stroke-width="6"/><rect x="29" y="45" width="42" height="31" rx="3" fill="#e8c56a"/><path d="M50 54a5 5 0 0 1 3 9l2 8H45l2-8a5 5 0 0 1 3-9Z" fill="#64101a"/></svg>
+<label for="num">Winners only. Type the secret number from your prompt card.</label><input id="num" inputmode="numeric" pattern="[0-9]*" maxlength="3"><button>Break the seal</button><p id="bad" role="status"></p></form>
 <article class="paper" id="paper" hidden><h2 id="lab" tabindex="-1"></h2><p id="clue"></p></article>
 <article class="paper" id="none" hidden><h2>Dead end</h2><p>Nothing here, detective. Scan one of the codes hidden around the house.</p></article>
 </main>
@@ -45,10 +57,26 @@ marble:['E',"Balloon blowers and chair movers packed the room with the bay windo
 orchid:['F',"The island stools have been warm with snackers since 9 AM. There was never a quiet minute in there."],
 cipher:['G',"The little wall clock above the sewing desk never missed a tick, and the tiled fireplace sits cold and empty."],
 falcon:['H',"The spare snow boots still have tissue paper stuffed in the toes. Nobody has worn them all winter."]};
+// Clues for the game winners. The text is scrambled and only opens with the number on the matching prompt card.
+const cases={
+topaz:['Case 1','eBnk/SgsNIbGd5OsBF8QhNkVODrJRvg2TXPEFMDD5312YTlILjoPu9zmJeCMKAYTUcFJcxGvlDpCdrVT60LV3sip3nbQFZJ0Pih1bkIuty8HfDp6FSXoEBkve8tmzGJGJCRdYtLvarG2pg=='],
+copper:['Case 2','jh5Ie3H7131zPHs058RjxjdHjYm41UDXglGCJp0OGjI2SsyC8SLGZin7aNpmOCigONtYAKn/8hf6GqsWZ/4XkSoaJLYe43TTwcFnavo1yMLIIjNwbGGS8pqkJoZptTqopMaIrjbRuxzWMCoL2YIRe1Ts3pu7m5p3cA=='],
+willow:['Case 3','HUMzfrBiEWHe1Sah93juYUQGx1cRC9b+yBmYt/Z8YsanUkpcpyaiFPyEhJTzHb2JiDy07PxifJ98o76HccwYgRtkpPqXcKrUmyPmv+N4kr8eCTn/+2iE1vytsI6N71jGcc7uJFUR2Dl54wJxnYdtGRcc'],
+harbor:['Case 4','9VjV1PAdNsviy6/k5upkz6FpZAqlk69wWoE6ZcrnRwwAdAiTYPpE+EQFfFEdHKPoBrdgDvhaeVOKqEey6CvWM8cixwhAK3ZEoxLdz5EOeUR9wcvqRo40nwVvYNYJ6M1pxw=='],
+saffron:['Case 5','kWzxfjDFhYENvgAd4dkI1mdAICZdsUAwEnpafQ7m8KJXQmcAi6Nlaw8BcqsJmWkx54WQqIRHVomu8IxPrQQIH3pvSFxFuBAXhRWXqnhr62aZNpHYW1KZdyxZ8twgwWnuxngoSoK2fjimOJdKd7Jv'],
+juniper:['Case 6','iwpD92hYgsDim3fgGClsOO+o+/lk3g5zbT6LC2N9czfI94b7jQ16EYSXjhkJE5BJ5zNZQE1GL27OSi9xFX5oEiGBSEg9qOUsslfUqr+3Bqdi4UcmP5BpV2ismk82oHO+5hX0KB9GHO5fOvj+94mztL0rqjBN1pN154OfF9clYLTNxgP+']};
+const mix=(w,n,t)=>{let h=2166136261,o='';for(const c of w+n)h=Math.imul(h^c.charCodeAt(0),16777619);for(let i=0;i<t.length;i++){h=Math.imul(h^h>>>15,2246822519)+i|0;o+=String.fromCharCode(t.charCodeAt(i)^(h>>>9&255))}return o};
 const $=i=>document.getElementById(i);
-const show=(sealed,open,none)=>{$('env').hidden=!sealed;$('paper').hidden=$('foot').hidden=!open;$('none').hidden=!none};
-function load(){const c=clues[location.hash.slice(1).toLowerCase()];if(!c)return show(0,0,1);$('lab').textContent='Evidence '+c[0];$('clue').textContent=c[1];show(1,0,0)}
+const word=()=>location.hash.slice(1).toLowerCase();
+const show=(sealed,open,none,lock)=>{$('lock').hidden=!lock;$('env').hidden=!sealed;$('paper').hidden=$('foot').hidden=!open;$('none').hidden=!none};
+function load(){const c=clues[word()],k=cases[word()];$('paper').className=k?'paper gold':'paper';
+if(k){$('name').textContent=$('lab').textContent=k[0];$('clue').textContent=$('num').value=$('bad').textContent='';return show(0,0,0,1)}
+if(!c)return show(0,0,1);$('lab').textContent='Evidence '+c[0];$('clue').textContent=c[1];show(1,0,0)}
 $('env').addEventListener('click',()=>{show(0,1,0);$('lab').focus()});
+$('lock').addEventListener('submit',e=>{e.preventDefault();const t=mix(word(),$('num').value.trim(),atob(cases[word()][1]));
+if(!t.startsWith('ok|')){$('bad').textContent='Wrong number, detective.';$('num').select();return}
+$('clue').textContent=t.slice(3);$('num').blur();show(0,1,0);$('lab').focus()});
+$('num').addEventListener('input',()=>{$('bad').textContent=''});
 addEventListener('hashchange',load);load();
 }
 </script></body></html>
