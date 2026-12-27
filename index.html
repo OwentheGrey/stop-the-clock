@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation: Stop the Clock</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Special+Elite&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html{color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:18px;padding:22px 18px;color:#f4e9d0;font:18px/1.45 "Special Elite",Courier,monospace;text-align:center;overflow-x:clip;
+background:repeating-linear-gradient(168deg,#173c32 0 26px,#0f2a24 26px 52px)}
+h1{font:400 30px/1.05 Limelight,Georgia,serif;color:#f3cf73;margin:0;text-shadow:2px 2px 0 #17110f}
+main{display:grid;place-items:center}
+.env{position:relative;width:min(100%,400px);aspect-ratio:1/1.12;border:3px solid #17110f;background:#e6d3a5;padding:0;cursor:pointer;font:inherit;color:#1b1512;outline:3px solid #c9983a;outline-offset:3px;overflow:hidden}
+.env svg{position:absolute;inset:0;width:100%;height:100%}
+.env .t{position:absolute;left:0;right:0;bottom:9%;font-size:21px}
+.env:focus-visible{outline-color:#fff}
+.paper{width:min(100%,440px);background:#f8f0dc;color:#1b1512;border:3px solid #17110f;outline:3px solid #c9983a;outline-offset:3px;padding:0 22px 26px;animation:up .45s cubic-bezier(.2,.9,.3,1.1)}
+.paper h2{font:400 27px/1 Limelight,Georgia,serif;margin:0 -22px 26px;padding:15px 10px 12px;background:#8a1820;color:#f7e3ad}
+.paper h2:focus{outline:0}
+.paper p{margin:0;font-size:clamp(23px,6.6vw,29px);line-height:1.38}
+footer{color:#e8d6a8;font-size:17px}
+[hidden]{display:none!important}
+@keyframes up{from{transform:translateY(46px) scale(.96);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>Operation:<br>Stop the Clock</h1></header>
+<main>
+<button class="env" id="env" type="button" hidden>
+<svg viewBox="0 0 300 336" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V336H0Z" fill="#e6d3a5"/><path d="M0 336L128 158H172L300 336Z" fill="#d6bd84"/><path d="M0 0L150 190L300 0Z" fill="#f1e2ba" stroke="#8d7a5b" stroke-width="2"/></svg>
+<svg viewBox="0 0 300 336" aria-hidden="true"><path d="M150 124c13-7 21 3 33 5 12 3 24 7 25 20 1 11 8 19 4 30-4 12-3 23-14 29-11 5-17 15-30 14-12-1-22 7-33 0-11-6-24-7-29-19-4-11-13-19-10-31 3-11 1-23 11-30 9-7 16-17 28-17 6 0 10 1 15-1Z" fill="#8a1820"/><path d="M150 124c13-7 21 3 33 5 12 3 24 7 25 20 1 11 8 19 4 30-4 12-3 23-14 29-11 5-17 15-30 14-6-1-12 2-18 2Z" fill="#64101a"/><g fill="none" stroke="#e8c56a" stroke-width="5" stroke-linecap="round"><circle cx="150" cy="178" r="29"/><path d="M150 178V159M150 178L139 169M150 149V139M143 137H157"/></g></svg>
+<span class="t">Tap to break the seal</span></button>
+<article class="paper" id="paper" hidden><h2 id="lab" tabindex="-1"></h2><p id="clue"></p></article>
+<article class="paper" id="none" hidden><h2>Dead end</h2><p>Nothing here, detective. Scan one of the codes hidden around the house.</p></article>
+</main>
+<footer><div id="foot" hidden>Write it down, then clear the scene.</div></footer>
+<script>
+{
+// One entry per QR code. The word is the end of the link, such as #raven. To fix a clue, change its text here.
+const clues={
+raven:['A',"The hockey scoreboard is still frozen at 5 to 4, and the dollhouse family hasn't moved a muscle."],
+velvet:['B',"Below the three wooden picture frames, every cushion on the blue-gray loveseat is plump and smooth. Nobody has so much as sat down."],
+brass:['C',"Everything beneath the black iron orb chandelier is spotless, and the curved bottom step shows zero scuffed footprints."],
+ember:['D',"Both computer screens slept all morning, and the two diplomas haven't budged from their shelf under the world map."],
+marble:['E',"Balloon blowers and chair movers packed the room with the bay windows all morning. Nobody could pull off a heist in that crowd."],
+orchid:['F',"The island stools have been warm with snackers since 9 AM. There was never a quiet minute in there."],
+cipher:['G',"The little wall clock above the sewing desk never missed a tick, and the tiled fireplace sits cold and empty."],
+falcon:['H',"The spare snow boots still have tissue paper stuffed in the toes. Nobody has worn them all winter."]};
+const $=i=>document.getElementById(i);
+const show=(sealed,open,none)=>{$('env').hidden=!sealed;$('paper').hidden=$('foot').hidden=!open;$('none').hidden=!none};
+function load(){const c=clues[location.hash.slice(1).toLowerCase()];if(!c)return show(0,0,1);$('lab').textContent='Evidence '+c[0];$('clue').textContent=c[1];show(1,0,0)}
+$('env').addEventListener('click',()=>{show(0,1,0);$('lab').focus()});
+addEventListener('hashchange',load);load();
+}
+</script></body></html>
